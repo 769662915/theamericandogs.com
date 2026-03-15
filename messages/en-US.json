@@ -6,65 +6,70 @@
     "Locales": "Locales",
     "Introduction": "Introduction",
     "Games": "{category} Games",
+    "GamesCount": "Games",
     "Top": "Top",
     "New": "New",
     "More": "More",
     "Previous": "Previous",
     "Next": "Next",
     "PageOf": "Page {page} / {total}",
-    "PrivacyPolicy": "Privacy Policy"
+    "PrivacyPolicy": "Privacy Policy",
+    "HomeEyebrow": "American road arcade",
+    "FreshPicks": "Fresh Picks",
+    "FreshPicksDescription": "{brandName} keeps the newest browser-ready runs close to the front of the garage.",
+    "RoadhouseFavorites": "Roadhouse Favorites",
+    "RoadhouseFavoritesDescription": "The games players keep circling back to when they want the fastest hit of action.",
+    "QuickCategories": "Quick Categories",
+    "BrowseCategory": "Browse Category",
+    "CategoryGridDescription": "Stable mobile-first grid with fast scanning and zero clutter.",
+    "InstantPlay": "Instant Play",
+    "AboutGame": "About This Game",
+    "PitStopNotes": "Quick notes before you hit play.",
+    "HowToStart": "How To Start",
+    "HowToStartFallback": "Tap play, wait for the redirect, and jump straight into the action.",
+    "MoreFromCategory": "More {category}",
+    "MoreFromCategoryDescription": "Stay in the same lane with more games from this section."
   },
   "NotFoundPage": {
-    "Title": "Not Found"
+    "Title": "Trail Not Found"
   },
   "Info": {
-    "section1": {
-      "title": "Welcome to <tagname>{hostname}</tagname>",
-      "paragraph1": "1. Diverse Game LibraryFrom role-playing adventures and brain-teasing puzzles to fast-paced competitions, we’ve got games for every taste and age group.",
-      "paragraph2": "2. No Downloads RequiredAll games are playable directly in your browser—fast, convenient, and storage-friendly.",
-      "paragraph3": "3. Social Gaming ExperienceChat with fellow players or invite friends to join your game sessions for a more interactive experience.",
-      "paragraph4": "4. Regular UpdatesNew games are added frequently, keeping the platform fresh, fun, and exciting.",
-      "paragraph5": "Whether you're looking for a quick break or hours of entertainment, {brandName} offers a fun and relaxing gaming environment for everyone."
-    },
-    "section2": {
-        "title": "Explore Exciting Game Categories on <tagname>{hostname}</tagname>",
-        "paragraph1": "Welcome to <tagname>{hostname}</tagname>! Discover a variety of thrilling game categories tailored for every type of player. Here’s a quick look:",
-        "paragraph2": "1. Action",
-        "paragraph3": "Get your adrenaline pumping with fast-paced games that test your reflexes and combat skills in dynamic environments.",
-        "paragraph4": "2. Adventure",
-        "paragraph5": "Embark on epic journeys filled with exploration, puzzles, and story-driven challenges that captivate your imagination.",
-        "paragraph6": "3. Boys",
-        "paragraph7": "Fun and engaging games designed especially for boys, featuring themes like sports, vehicles, and exciting challenges.",
-        "paragraph8": "4. Shooting",
-        "paragraph9": "Sharpen your aim in thrilling shooting games that offer various weapons and intense combat scenarios.",
-        "paragraph10": "5. Stickman",
-        "paragraph11": "Enjoy simple yet addictive stickman-style games with action-packed gameplay and creative challenges.",
-        "paragraph12": "These categories provide a wide range of gaming experiences to satisfy different interests and playing styles."
-    },
-    "section3": {
-      "title": "How to Play Online Games at <tagname>{hostname}</tagname>",
-      "paragraph1": "Ready to jump into the exciting world of <tagname>{hostname}</tagname>? Here’s a quick and easy guide to get you started:",
-      "paragraph2": "Step 1: Open your web browser and visit <tagname>{hostname}</tagname>.",
-      "paragraph3": "Step 2: Browse through our extensive game library and find the game that grabs your attention.",
-      "paragraph4": "Step 3: Simply click on your chosen game to start playing – it’s that easy!",
-      "paragraph5": "Step 4: Have fun! Whether you’re playing solo or teaming up with friends, endless entertainment awaits you at <tagname>{hostname}</tagname>.",
-      "paragraph6": "Sign up today and let the adventure begin!"
+    "eyebrow": "Roadhouse FAQ",
+    "title": "Why players stop at {brandName}",
+    "description": "{brandName} is built like a good roadside stop: quick to enter, easy to navigate, and packed with browser games worth another lap.",
+    "items": {
+      "games": {
+        "question": "What kind of games live here?",
+        "answer": "{brandName} focuses on quick-launch browser picks across action, adventure, shooting, stickman, and other easy-to-browse categories."
+      },
+      "launch": {
+        "question": "Do I need to install anything?",
+        "answer": "No downloads, no accounts, and no setup detours. Open a game page, hit play, and the next stop is the game itself."
+      },
+      "devices": {
+        "question": "Is the site tuned for mobile play?",
+        "answer": "Yes. The new layout is built mobile-first so category chips, game cards, and primary actions stay thumb-friendly on smaller screens."
+      },
+      "brand": {
+        "question": "What makes the clubhouse feel different?",
+        "answer": "{brandName} trades generic portal styling for a warmer American clubhouse feel, with faster scanning, cleaner sections, and a stronger brand identity."
+      }
     }
   },
   "PrivacyPolicy": {
     "metaTitle": "Privacy Policy",
-    "metaDescription": "Learn how AvariGame collects, uses, and protects information on avarigame.com, including cookies, advertising, analytics, and third-party game providers.",
+    "metaDescription": "Learn how American Dogs Arcade collects, uses, and protects information on theamericandogs.com, including cookies, ads, analytics, and third-party game providers.",
     "eyebrow": "Privacy & Data",
     "title": "Privacy Policy for {brandName}",
-    "summary": "This policy explains what information we collect on {domain}, how we use it, and how cookies, advertising, analytics, and third-party game providers may process data when you browse the site or launch a game.",
+    "summary": "This policy explains what information we collect on {domain}, how we use it, and how cookies, advertising, analytics, and external game providers may process data when you browse the site or launch a game.",
     "updatedLabel": "Last updated",
-    "updatedAt": "March 14, 2026",
+    "updatedAt": "March 15, 2026",
     "tocLabel": "On this page",
     "cards": {
       "websiteLabel": "Website",
-      "websiteDetail": "Free browser arcade and game discovery portal",
+      "websiteDetail": "Mobile-first browser arcade and game discovery hub",
       "contactLabel": "Privacy contact",
-      "contactDetail": "Use this email for access, correction, or deletion requests",
+      "contactDetail": "Use this address for access, correction, or deletion requests",
       "servicesLabel": "Third-party services",
       "servicesValue": "Ads, analytics, and game hosts",
       "servicesDetail": "Includes Google AdSense, TikTok Pixel, and external game providers"

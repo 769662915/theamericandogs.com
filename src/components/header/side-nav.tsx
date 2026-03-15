@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, useCycle } from "framer-motion";
+import { motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
+import { useState } from "react";
 import {
   Box,
   Button,
@@ -28,7 +29,7 @@ const SideNav = ({
 }: {
   categories: CategoryRecord[];
 }) => {
-  const [isOpen, toggleOpen] = useCycle(false, true);
+  const [isOpen, setIsOpen] = useState(false);
   const locale = useLocale() as Locale;
   const pathname = usePathname() ?? "";
   const localePathname = useLocalePathname();
@@ -37,13 +38,15 @@ const SideNav = ({
   const searchParams = useSearchParams();
   const activeCategory = pathname.match(/\/category\/([^/?#]+)/)?.[1];
 
+  const closeDrawer = () => {
+    setIsOpen(false);
+  };
+
   const onChange = (nextLocale: Locale) => {
     const search = searchParams.toString();
     const href = search ? `${localePathname}?${search}` : localePathname;
     router.replace(href, { locale: nextLocale });
-    if (isOpen) {
-      toggleOpen();
-    }
+    closeDrawer();
   };
 
   return (
@@ -55,15 +58,15 @@ const SideNav = ({
         size="md"
         variant="ghost"
         p={0}
-        w="46px"
-        h="46px"
+        w="48px"
+        h="48px"
         rounded="full"
         border="1px solid"
-        borderColor="whiteAlpha.160"
-        bg="whiteAlpha.080"
-        color="whiteAlpha.940"
+        borderColor="rgba(242, 230, 207, 0.16)"
+        bg="rgba(255, 255, 255, 0.04)"
+        color="accent.cream"
         onClick={() => {
-          toggleOpen();
+          setIsOpen((value) => !value);
         }}
       >
         <Box w={6} h={6} pos="relative">
@@ -106,23 +109,21 @@ const SideNav = ({
       <Drawer
         placement="right"
         isOpen={isOpen}
-        onClose={() => {
-          toggleOpen();
-        }}
+        onClose={closeDrawer}
       >
-        <DrawerOverlay bg="rgba(3, 7, 18, 0.82)" backdropFilter="blur(10px)" />
+        <DrawerOverlay bg="rgba(3, 7, 18, 0.74)" backdropFilter="blur(10px)" />
         <DrawerContent maxW="340px">
           <DrawerHeader px={5} pt={5}>
-            <DrawerCloseButton size="lg" top={4} right={4} color="whiteAlpha.820" />
+            <DrawerCloseButton size="lg" top={4} right={4} color="rgba(242, 230, 207, 0.82)" />
             <VStack align="stretch" spacing={2}>
-              <BrandLockup size="sm" />
-              <Text fontSize="xs" textTransform="uppercase" letterSpacing="0.28em" color="whiteAlpha.520">
+              <BrandLockup size="sm" compact />
+              <Text fontSize="xs" textTransform="uppercase" letterSpacing="0.28em" color="rgba(242, 230, 207, 0.56)">
                 {t("Play")} · {t("Category")}
               </Text>
             </VStack>
           </DrawerHeader>
           <DrawerBody px={5} pb={8}>
-            <Text fontSize="xs" textTransform="uppercase" letterSpacing="0.28em" color="whiteAlpha.760">
+            <Text fontSize="xs" textTransform="uppercase" letterSpacing="0.28em" color="rgba(242, 230, 207, 0.76)">
               {t("Category")}
             </Text>
             <VStack gap={3} align="stretch" my={4}>
@@ -131,23 +132,28 @@ const SideNav = ({
                 const active = activeCategory === alias;
 
                 return (
-                  <Button
+                  <Box
                     key={id}
-                    justifyContent="space-between"
-                    variant="ghost"
                     as={Link}
                     href={getNavigationHref(`/category/${alias}`, searchParams.get("channel"))}
+                    display="flex"
+                    alignItems="center"
+                    justifyContent="space-between"
                     rounded="2xl"
                     h="60px"
                     px={4}
                     border="1px solid"
-                    borderColor={active ? theme.border : "whiteAlpha.120"}
+                    borderColor={active ? theme.accent : "rgba(242, 230, 207, 0.12)"}
                     bg={active ? theme.accentSoft : "rgba(255, 255, 255, 0.04)"}
-                    color={active ? theme.text : "rgba(236, 244, 255, 0.9)"}
-                    boxShadow={active ? `0 0 0 1px ${theme.accent} inset, 0 0 24px ${theme.glow}` : "none"}
+                    color={active ? theme.text : "rgba(242, 230, 207, 0.9)"}
+                    boxShadow={active ? `0 0 0 1px ${theme.accent} inset, 0 12px 28px rgba(0, 0, 0, 0.18)` : "none"}
                     _hover={{
                       bg: theme.accentSoft,
                       color: theme.text,
+                    }}
+                    onClick={closeDrawer}
+                    _active={{
+                      transform: "translateY(1px)",
                     }}
                   >
                     <Text color="inherit" fontWeight={active ? 700 : 600}>
@@ -162,11 +168,11 @@ const SideNav = ({
                         boxShadow={`0 0 16px ${theme.glow}`}
                       />
                     </HStack>
-                  </Button>
+                  </Box>
                 );
               })}
             </VStack>
-            <Text fontSize="xs" textTransform="uppercase" letterSpacing="0.28em" color="whiteAlpha.520">
+            <Text fontSize="xs" textTransform="uppercase" letterSpacing="0.28em" color="rgba(242, 230, 207, 0.56)">
               {t("Locales")}
             </Text>
             <VStack gap={3} align="stretch" my={4}>
@@ -179,13 +185,13 @@ const SideNav = ({
                   h="52px"
                   px={4}
                   border="1px solid"
-                  borderColor={value === locale ? "brand.300" : "whiteAlpha.120"}
-                  bg={value === locale ? "rgba(76, 243, 255, 0.12)" : "rgba(255, 255, 255, 0.04)"}
-                  color={value === locale ? "rgba(236, 250, 255, 0.96)" : "rgba(236, 244, 255, 0.86)"}
+                  borderColor={value === locale ? "brand.300" : "rgba(242, 230, 207, 0.12)"}
+                  bg={value === locale ? "rgba(216, 93, 63, 0.12)" : "rgba(255, 255, 255, 0.04)"}
+                  color={value === locale ? "accent.cream" : "rgba(242, 230, 207, 0.86)"}
                   fontWeight={value === locale ? 700 : 500}
                   cursor={value === locale ? "default" : "pointer"}
                   _hover={{
-                    bg: value === locale ? "rgba(76, 243, 255, 0.12)" : "rgba(255, 255, 255, 0.08)",
+                    bg: value === locale ? "rgba(216, 93, 63, 0.12)" : "rgba(255, 255, 255, 0.08)",
                   }}
                   onClick={() => {
                     if (value !== locale) {

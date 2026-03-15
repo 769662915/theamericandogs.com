@@ -13,7 +13,7 @@ interface SectionShellProps {
 export default function SectionShell({
   id,
   title,
-  accent = "#4CF3FF",
+  accent = "#D85D3F",
   description,
   action,
   children,
@@ -23,32 +23,32 @@ export default function SectionShell({
       id={id}
       position="relative"
       overflow="hidden"
-      rounded={{ base: "28px", md: "32px" }}
+      rounded={{ base: "28px", md: "34px" }}
       border="1px solid"
-      borderColor="whiteAlpha.120"
-      bg="rgba(9, 16, 32, 0.82)"
-      boxShadow="0 24px 80px rgba(0, 0, 0, 0.34)"
+      borderColor="rgba(242, 230, 207, 0.12)"
+      bg="linear-gradient(180deg, rgba(13, 26, 41, 0.95), rgba(10, 22, 36, 0.92))"
+      boxShadow="0 24px 80px rgba(0, 0, 0, 0.24)"
       backdropFilter="blur(18px)"
       _before={{
         content: '""',
         position: "absolute",
-        insetX: 0,
-        top: 0,
-        h: "1px",
-        bgGradient: `linear(to-r, transparent, ${accent}, transparent)`,
-        opacity: 0.9,
+        insetX: { base: 4, md: 6 },
+        top: { base: 4, md: 5 },
+        h: "4px",
+        rounded: "full",
+        bg: accent,
+        opacity: 0.96,
       }}
     >
       <Box
         position="absolute"
-        top="-80px"
-        right="-40px"
+        inset="auto -40px -80px auto"
         w="220px"
         h="220px"
         rounded="full"
         bg={accent}
-        filter="blur(90px)"
-        opacity={0.12}
+        filter="blur(88px)"
+        opacity={0.08}
         pointerEvents="none"
       />
       <Box p={{ base: 4, md: 6, lg: 7 }}>
@@ -63,14 +63,14 @@ export default function SectionShell({
             <Heading
               fontSize={{ base: "xl", md: "2xl" }}
               lineHeight={1.1}
-              letterSpacing="0.03em"
-              color="whiteAlpha.960"
+              letterSpacing="0.04em"
+              color="accent.cream"
               textTransform="uppercase"
             >
               {title}
             </Heading>
             {description ? (
-              <Text mt={2} maxW="3xl" color="whiteAlpha.700" fontSize="sm">
+              <Text mt={2} maxW="3xl" color="rgba(242, 230, 207, 0.72)" fontSize="sm" lineHeight={1.8}>
                 {description}
               </Text>
             ) : null}

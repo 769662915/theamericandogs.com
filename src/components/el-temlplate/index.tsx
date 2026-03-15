@@ -13,6 +13,7 @@ interface AdTemplateProps {
   "data-ad-channel"?: string;
   style?: React.CSSProperties;
   channelId?: string;
+  maxHeight?: number;
 }
 
 const ElTemplate = forwardRef<HTMLModElement, AdTemplateProps>(function AdTemplate(props, ref) {
@@ -26,6 +27,7 @@ const ElTemplate = forwardRef<HTMLModElement, AdTemplateProps>(function AdTempla
         width: "100%",
         maxWidth: "100%",
         overflow: "hidden",
+        ...(props.maxHeight ? { maxHeight: props.maxHeight } : {}),
       }}
     >
       <p>AD</p>
@@ -37,6 +39,7 @@ const ElTemplate = forwardRef<HTMLModElement, AdTemplateProps>(function AdTempla
           display: "block",
           width: "100%",
           maxWidth: "100%",
+          ...(props.maxHeight ? { maxHeight: props.maxHeight } : {}),
           ...(props.style ?? {}),
         }}
       />

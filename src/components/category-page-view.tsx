@@ -5,14 +5,12 @@ import { Box, Container, Flex, SimpleGrid, Stack, Text } from "@chakra-ui/react"
 import CategoryPagination from "@/components/category-pagination";
 import Footer from "@/components/footer";
 import GameItem from "@/components/game-item";
-import GameList from "@/components/game-list";
 import Header from "@/components/header";
 import Info from "@/components/info";
 import SectionShell from "@/components/section-shell";
 import { getCategoryTheme } from "@/configs";
 import { Locale } from "@/i18n/routing";
 import { CategoryPageRecord, CategoryRecord } from "@/services/data";
-import { splitGames } from "@/utils";
 
 interface CategoryPageViewProps {
   categories: CategoryRecord[];
@@ -33,48 +31,52 @@ export default async function CategoryPageView({
       <Suspense fallback={null}>
         <Header categories={categories} />
       </Suspense>
-      <Container maxWidth="container.xl" px={{ base: 4, md: 6 }} py={{ base: 5, md: 6, lg: 7 }}>
+      <Container
+        maxW="container.xl"
+        px={{ base: 4, md: 6 }}
+        py={{ base: 4, md: 6, lg: 7 }}
+      >
         <Stack spacing={{ base: 5, md: 6 }}>
           <Box
             position="relative"
             overflow="hidden"
-            rounded={{ base: "28px", md: "36px" }}
+            rounded={{ base: "28px", md: "34px" }}
             border="1px solid"
-            borderColor={theme.border}
+            borderColor="rgba(242, 230, 207, 0.14)"
             bg={theme.hero}
             px={{ base: 5, md: 7, lg: 8 }}
-            py={{ base: 6, md: 7, lg: 8 }}
-            boxShadow={`0 24px 80px ${theme.glow}`}
+            py={{ base: 5, md: 6 }}
+            boxShadow="0 24px 58px rgba(0, 0, 0, 0.2)"
           >
             <Box
               position="absolute"
-              inset="auto -30px -80px auto"
-              w="260px"
-              h="260px"
+              inset="auto -30px -100px auto"
+              w="220px"
+              h="220px"
               rounded="full"
               bg={theme.accent}
-              filter="blur(100px)"
-              opacity={0.16}
+              opacity={0.14}
+              filter="blur(88px)"
             />
-            <Stack spacing={4} position="relative" zIndex={1}>
+            <Stack spacing={3} position="relative" zIndex={1}>
               <Text
                 fontSize="10px"
                 fontWeight={700}
                 textTransform="uppercase"
-                letterSpacing="0.34em"
+                letterSpacing="0.32em"
                 color={theme.accent}
               >
-                {t("Category")}
+                {t("BrowseCategory")}
               </Text>
               <Text
-                as="h2"
+                as="h1"
                 fontFamily="heading"
-                fontSize={{ base: "4xl", md: "5xl", lg: "6xl" }}
-                lineHeight={0.92}
+                fontSize={{ base: "4xl", md: "5xl" }}
+                lineHeight={0.95}
                 letterSpacing="0.06em"
                 textTransform="uppercase"
                 color={theme.text}
-                maxW="10ch"
+                maxW="12ch"
               >
                 {pageData.category.name}
               </Text>
@@ -83,57 +85,39 @@ export default async function CategoryPageView({
                   px={4}
                   py={2}
                   rounded="full"
-                  bg={theme.accentSoft}
                   border="1px solid"
-                  borderColor={theme.border}
+                  borderColor="rgba(242, 230, 207, 0.18)"
+                  bg="rgba(255, 255, 255, 0.06)"
                   color={theme.text}
+                  fontSize="sm"
                   fontWeight={700}
                 >
-                  {pageData.totalItems}
+                  {pageData.totalItems} {t("GamesCount")}
                 </Text>
-                <Text color={theme.muted}>{t("Games", { category: pageData.category.name })}</Text>
-                <Text color="whiteAlpha.540">/</Text>
-                <Text color={theme.muted}>
-                  {t("PageOf", { page: pageData.page, total: pageData.totalPages })}
-                </Text>
+                <Text color={theme.muted}>{t("PageOf", { page: pageData.page, total: pageData.totalPages })}</Text>
               </Flex>
             </Stack>
           </Box>
 
           <SectionShell
             title={t("Games", { category: pageData.category.name })}
+            description={t("CategoryGridDescription")}
             accent={theme.accent}
-            action={(
+            action={
               <CategoryPagination
                 alias={pageData.category.alias}
                 currentPage={pageData.page}
                 totalPages={pageData.totalPages}
                 locale={locale}
               />
-            )}
+            }
           >
             <Stack spacing={{ base: 5, md: 6 }}>
-              <SimpleGrid columns={{ base: 1, md: 3 }} gap={{ base: 3, md: 4, lg: 6 }}>
-                {splitGames(pageData.items.slice(0, 18)).map((sliceGames, sliceIndex) => {
-                  const spans = [0, 1, 3];
-
-                  return (
-                    <GameList
-                      key={`${pageData.category.alias}-${pageData.page}-${sliceIndex}`}
-                      data={sliceGames}
-                      locale={locale}
-                      spanIndex={spans[sliceIndex] ?? 0}
-                      accent={theme.accent}
-                    />
-                  );
-                })}
-              </SimpleGrid>
-
               <SimpleGrid
-                gap={{ base: 3, md: 4, lg: 5 }}
-                columns={{ base: 2, sm: 3, md: 4, lg: 5, xl: 6 }}
+                columns={{ base: 2, md: 3, lg: 4, xl: 5 }}
+                gap={{ base: 3, md: 4 }}
               >
-                {pageData.items.slice(18).map((item) => (
+                {pageData.items.map((item) => (
                   <GameItem
                     key={item.id}
                     data={item}

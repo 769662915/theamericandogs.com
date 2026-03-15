@@ -9,7 +9,7 @@ import { getBrandContext } from "@/utils/brand";
 
 export default async function Footer({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "Common" });
-  const { brandName, brandEmail, brandTagline } = getBrandContext();
+  const { brandDomain, brandEmail, brandName, brandTagline } = getBrandContext();
   const privacyHref = getPathname({ locale, href: "/privacy-policy" });
 
   return (
@@ -17,34 +17,38 @@ export default async function Footer({ locale }: { locale: Locale }) {
       as="footer"
       w="full"
       borderTop="1px solid"
-      borderColor="whiteAlpha.140"
-      bg="rgba(6, 13, 26, 0.82)"
+      borderColor="rgba(242, 230, 207, 0.12)"
+      bg="rgba(7, 18, 29, 0.78)"
       backdropFilter="blur(14px)"
     >
       <Container maxW="container.xl" py={{ base: 6, md: 7 }} px={{ base: 4, md: 6 }}>
         <Flex
-          rounded="28px"
+          rounded="30px"
           border="1px solid"
-          borderColor="whiteAlpha.140"
-          bg="rgba(11, 20, 39, 0.82)"
+          borderColor="rgba(242, 230, 207, 0.14)"
+          bg="linear-gradient(135deg, rgba(17, 34, 53, 0.96), rgba(10, 24, 38, 0.92))"
           px={{ base: 4, md: 6 }}
           py={{ base: 4, md: 5 }}
-          align="center"
+          align={{ base: "stretch", md: "center" }}
           justify="space-between"
           direction={{ base: "column", md: "row" }}
-          gap={3}
+          gap={4}
+          boxShadow="0 18px 38px rgba(0, 0, 0, 0.2)"
         >
-          <Stack spacing={1} align={{ base: "center", md: "flex-start" }}>
+          <Stack spacing={1.5} align={{ base: "center", md: "flex-start" }}>
             <Text
               fontSize="10px"
               textTransform="uppercase"
               letterSpacing="0.32em"
-              color="brand.300"
+              color="accent.gold"
             >
-              {brandTagline}
+              Roadhouse Line
             </Text>
-            <Text color="whiteAlpha.960" fontWeight={700}>
+            <Text color="accent.cream" fontWeight={700} fontSize={{ base: "lg", md: "xl" }}>
               {brandName}
+            </Text>
+            <Text color="rgba(242, 230, 207, 0.72)" fontSize="sm">
+              {brandTagline} · {brandDomain}
             </Text>
             <Flex
               direction={{ base: "column", sm: "row" }}
@@ -53,7 +57,7 @@ export default async function Footer({ locale }: { locale: Locale }) {
             >
               <ChakraLink
                 href={privacyHref}
-                color="brand.300"
+                color="accent.gold"
                 fontSize="sm"
                 fontWeight={600}
                 textDecoration="underline"
@@ -63,16 +67,16 @@ export default async function Footer({ locale }: { locale: Locale }) {
               </ChakraLink>
               <ChakraLink
                 href={`mailto:${brandEmail}`}
-                color="whiteAlpha.760"
+                color="rgba(242, 230, 207, 0.76)"
                 fontSize="sm"
-                _hover={{ color: "whiteAlpha.960" }}
+                _hover={{ color: "accent.cream" }}
               >
                 {brandEmail}
               </ChakraLink>
             </Flex>
           </Stack>
-          <Text textAlign="center" color="rgba(232, 242, 255, 0.82)">
-            © {dayjs().format("YYYY")} {brandName}. {brandTagline}.
+          <Text textAlign={{ base: "center", md: "right" }} color="rgba(242, 230, 207, 0.78)">
+            © {dayjs().format("YYYY")} {brandName}. Built for quick browser runs, late-night garage picks, and zero-install play.
           </Text>
         </Flex>
       </Container>

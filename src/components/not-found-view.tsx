@@ -20,9 +20,9 @@ export default function NotFoundView({
         overflow="hidden"
         rounded={{ base: "28px", md: "36px" }}
         border="1px solid"
-        borderColor="whiteAlpha.140"
-        bg="rgba(9, 16, 32, 0.86)"
-        boxShadow="0 24px 90px rgba(0, 0, 0, 0.42)"
+        borderColor="rgba(242, 230, 207, 0.14)"
+        bg="linear-gradient(135deg, rgba(17, 34, 53, 0.98), rgba(10, 24, 38, 0.94) 58%, rgba(110, 56, 40, 0.86))"
+        boxShadow="0 24px 90px rgba(0, 0, 0, 0.28)"
         px={{ base: 6, md: 10 }}
         py={{ base: 10, md: 14 }}
       >
@@ -32,9 +32,9 @@ export default function NotFoundView({
           w="240px"
           h="240px"
           rounded="full"
-          bg="brand.300"
+          bg="rgba(215, 173, 91, 0.18)"
           filter="blur(90px)"
-          opacity={0.14}
+          opacity={0.8}
         />
         <Stack spacing={5} position="relative" zIndex={1}>
           <Text
@@ -42,7 +42,7 @@ export default function NotFoundView({
             fontWeight={700}
             textTransform="uppercase"
             letterSpacing="0.36em"
-            color="brand.300"
+            color="accent.gold"
           >
             404
           </Text>
@@ -50,11 +50,11 @@ export default function NotFoundView({
             fontSize={{ base: "4xl", md: "6xl" }}
             lineHeight={0.96}
             textTransform="uppercase"
-            color="whiteAlpha.960"
+            color="accent.cream"
           >
             {title}
           </Heading>
-          <Text maxW="2xl" color="whiteAlpha.720">
+          <Text maxW="2xl" color="rgba(242, 230, 207, 0.74)">
             {brandName}
           </Text>
           <Box>
@@ -62,9 +62,9 @@ export default function NotFoundView({
               as="a"
               href={getTargetHref(locale, "/")}
               bg="brand.300"
-              color="canvas.900"
+              color="white"
               _hover={{
-                bg: "brand.200",
+                bg: "brand.400",
                 transform: "translateY(-2px)",
               }}
             >

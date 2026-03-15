@@ -31,7 +31,9 @@ import { ADSENSE_CLIENT, ADSENSE_SLOTS, getCategoryTheme } from "@/configs";
 import { Locale } from "@/i18n/routing";
 import { getTargetHref, sanitizeGameDescription } from "@/utils";
 
-const ElTemplate = dynamic(() => import("@/components/el-temlplate"), { ssr: false });
+const ElTemplate = dynamic(() => import("@/components/el-temlplate"), {
+  ssr: false,
+});
 
 interface Props {
   params: {
@@ -63,9 +65,16 @@ const getLikes = () => {
   return parseFloat(number.toFixed(1));
 };
 
-export default async function Page({
-  params: { locale, slug },
-}: Props) {
+const getShortDescription = (description: string) => {
+  if (description.length <= 220) {
+    return description;
+  }
+
+  const match = description.match(/^(.{0,220}?[.!?])\s/);
+  return (match?.[1] ?? `${description.slice(0, 217)}...`).trim();
+};
+
+export default async function Page({ params: { locale, slug } }: Props) {
   const [categories, game] = await Promise.all([
     getCategories(locale),
     getGameDetail(locale, slug),
@@ -79,52 +88,57 @@ export default async function Page({
 
   const theme = getCategoryTheme(category.alias);
   const description = sanitizeGameDescription(game.description);
+  const shortDescription = getShortDescription(description);
+  const instructions = sanitizeGameDescription(game.instructions ?? "");
   const recommendationPage = await getCategoryPage(locale, category.alias, 1);
   const typeGames = (recommendationPage?.items ?? [])
     .filter((item) => item.id !== slug)
-    .slice(0, 18);
+    .slice(0, 10);
 
   return (
     <>
       <Suspense fallback={null}>
         <Header categories={categories} />
       </Suspense>
-      <Container maxWidth="container.xl" px={{ base: 4, md: 6 }} py={{ base: 5, md: 6, lg: 7 }}>
+      <Container
+        maxW="container.xl"
+        px={{ base: 4, md: 6 }}
+        py={{ base: 4, md: 6, lg: 7 }}
+      >
         <Stack spacing={{ base: 5, md: 6 }}>
           <Box
             position="relative"
             overflow="hidden"
-            rounded={{ base: "28px", md: "36px" }}
+            rounded={{ base: "30px", md: "36px" }}
             border="1px solid"
-            borderColor={theme.border}
+            borderColor="rgba(242, 230, 207, 0.14)"
             bg={theme.hero}
-            boxShadow={`0 24px 80px ${theme.glow}`}
+            boxShadow="0 28px 70px rgba(0, 0, 0, 0.22)"
           >
             <Box
               position="absolute"
               inset={0}
-              bgImage={`linear-gradient(135deg, rgba(5, 11, 23, 0.84), rgba(5, 11, 23, 0.68)), url(${game.image})`}
+              bgImage={`linear-gradient(135deg, rgba(10, 23, 38, 0.92), rgba(10, 23, 38, 0.74)), url(${game.image})`}
               bgSize="cover"
               bgPosition="center"
-              opacity={0.72}
-              filter="saturate(1.08)"
+              opacity={0.34}
             />
             <SimpleGrid columns={{ base: 1, lg: 12 }} gap={{ base: 0, lg: 8 }} position="relative" zIndex={1}>
               <Box
                 gridColumn={{ lg: "span 4" }}
                 px={{ base: 5, md: 7 }}
-                py={{ base: 5, md: 7, lg: 8 }}
+                pt={{ base: 5, md: 7 }}
+                pb={{ base: 2, lg: 7 }}
                 display="flex"
                 justifyContent={{ base: "center", lg: "flex-start" }}
-                alignItems="center"
               >
                 <Box
                   rounded={{ base: "26px", md: "30px" }}
                   overflow="hidden"
                   border="1px solid"
-                  borderColor={theme.border}
-                  boxShadow={`0 0 0 1px ${theme.accent} inset, 0 0 40px ${theme.glow}`}
-                  maxW={{ base: "240px", md: "280px", lg: "320px" }}
+                  borderColor="rgba(242, 230, 207, 0.18)"
+                  boxShadow="0 18px 44px rgba(0, 0, 0, 0.24)"
+                  maxW={{ base: "260px", md: "320px" }}
                   w="full"
                 >
                   <Image
@@ -142,7 +156,8 @@ export default async function Page({
                 gridColumn={{ lg: "span 8" }}
                 spacing={5}
                 px={{ base: 5, md: 7 }}
-                py={{ base: 5, md: 6, lg: 8 }}
+                pt={{ base: 4, md: 5 }}
+                pb={{ base: 5, md: 7 }}
               >
                 <Stack spacing={3}>
                   <Text
@@ -155,10 +170,10 @@ export default async function Page({
                     {category.name}
                   </Text>
                   <Text
-                    as="h2"
+                    as="h1"
                     fontFamily="heading"
-                    fontSize={{ base: "3xl", md: "5xl", lg: "6xl" }}
-                    lineHeight={0.96}
+                    fontSize={{ base: "3xl", md: "5xl" }}
+                    lineHeight={0.95}
                     letterSpacing="0.05em"
                     textTransform="uppercase"
                     color={theme.text}
@@ -168,33 +183,44 @@ export default async function Page({
                   </Text>
                 </Stack>
 
-                <HStack spacing={4} flexWrap="wrap" align="center">
-                  <StarRating size="14px" rating={getLikes()} color={theme.text} />
+                <HStack spacing={3} flexWrap="wrap">
                   <Tag
-                    px={3}
+                    px={3.5}
                     py={1.5}
                     rounded="full"
                     bg={theme.accentSoft}
                     border="1px solid"
-                    borderColor={theme.border}
+                    borderColor="rgba(242, 230, 207, 0.16)"
                     color={theme.text}
-                    fontSize="xs"
                     fontWeight={700}
                   >
                     {category.name}
                   </Tag>
+                  <Tag
+                    px={3.5}
+                    py={1.5}
+                    rounded="full"
+                    bg="rgba(255, 255, 255, 0.06)"
+                    border="1px solid"
+                    borderColor="rgba(242, 230, 207, 0.14)"
+                    color="accent.cream"
+                    fontWeight={700}
+                  >
+                    {t("InstantPlay")}
+                  </Tag>
+                  <StarRating size="14px" rating={getLikes()} color={theme.text} />
                 </HStack>
 
-                <Text maxW="3xl" lineHeight={1.9} color={theme.muted}>
-                  {description}
+                <Text maxW="3xl" lineHeight={1.85} color={theme.muted}>
+                  {shortDescription}
                 </Text>
 
-                <Box>
+                <HStack spacing={3} flexWrap="wrap">
                   <Button
                     bg={theme.accent}
-                    color="canvas.900"
+                    color={theme.accent === "#E2D3B5" ? "canvas.900" : "white"}
                     size="lg"
-                    minW={{ base: "100%", sm: "280px" }}
+                    minW={{ base: "100%", sm: "260px" }}
                     rounded="full"
                     as="a"
                     rel="noopener noreferrer"
@@ -202,41 +228,106 @@ export default async function Page({
                     rightIcon={<FaCirclePlay />}
                     _hover={{
                       transform: "translateY(-2px)",
-                      boxShadow: `0 0 32px ${theme.glow}`,
+                      boxShadow: `0 18px 36px ${theme.glow}`,
                     }}
                   >
                     {t("Play")}
                   </Button>
-                </Box>
+                  <Button
+                    as="a"
+                    href={getTargetHref(locale, `/category/${category.alias}`)}
+                    variant="outline"
+                    borderColor="rgba(242, 230, 207, 0.18)"
+                    color="accent.cream"
+                    _hover={{ bg: "rgba(255, 255, 255, 0.05)" }}
+                  >
+                    {t("BrowseCategory")}
+                  </Button>
+                </HStack>
               </Stack>
             </SimpleGrid>
           </Box>
 
-          <SectionShell
-            title={t("Games", { category: t("Recommend") })}
-            accent={theme.accent}
-            description={t("Introduction")}
+          <Box
+            rounded={{ base: "24px", md: "28px" }}
+            border="1px solid"
+            borderColor="rgba(242, 230, 207, 0.12)"
+            bg="rgba(10, 22, 36, 0.82)"
+            px={{ base: 3, md: 4 }}
+            py={{ base: 2, md: 2.5 }}
+            boxShadow="0 18px 34px rgba(0, 0, 0, 0.18)"
           >
-            <Box
-              mb={{ base: 4, md: 5 }}
-              rounded={{ base: "24px", md: "28px" }}
-              border="1px solid"
-              borderColor={theme.border}
-              bg="rgba(9, 16, 32, 0.64)"
-              px={{ base: 3, md: 4 }}
-              py={{ base: 2, md: 3 }}
-              boxShadow={`0 18px 48px ${theme.glow}`}
+            <ElTemplate
+              id={`americandogs-detail-recommend-${slug}`}
+              className="adsbygoogle"
+              data-ad-client={ADSENSE_CLIENT}
+              data-ad-slot={ADSENSE_SLOTS.detailRecommend}
+              data-ad-format="autorelaxed"
+              maxHeight={220}
+              style={{ display: "block" }}
+            />
+          </Box>
+
+          <SectionShell
+            title={t("AboutGame")}
+            description={t("PitStopNotes")}
+            accent={theme.accent}
+          >
+            <SimpleGrid columns={{ base: 1, lg: 2 }} gap={{ base: 4, md: 5 }}>
+              <Box
+                rounded="26px"
+                border="1px solid"
+                borderColor="rgba(242, 230, 207, 0.12)"
+                bg="rgba(255, 255, 255, 0.04)"
+                px={{ base: 4, md: 5 }}
+                py={{ base: 4, md: 5 }}
+              >
+                <Text
+                  fontSize="10px"
+                  fontWeight={700}
+                  textTransform="uppercase"
+                  letterSpacing="0.28em"
+                  color={theme.accent}
+                >
+                  {t("AboutGame")}
+                </Text>
+                <Text mt={3} lineHeight={1.9} color="rgba(242, 230, 207, 0.8)">
+                  {description}
+                </Text>
+              </Box>
+              <Box
+                rounded="26px"
+                border="1px solid"
+                borderColor="rgba(242, 230, 207, 0.12)"
+                bg="rgba(255, 255, 255, 0.04)"
+                px={{ base: 4, md: 5 }}
+                py={{ base: 4, md: 5 }}
+              >
+                <Text
+                  fontSize="10px"
+                  fontWeight={700}
+                  textTransform="uppercase"
+                  letterSpacing="0.28em"
+                  color={theme.accent}
+                >
+                  {t("HowToStart")}
+                </Text>
+                <Text mt={3} lineHeight={1.9} color="rgba(242, 230, 207, 0.8)">
+                  {instructions || t("HowToStartFallback")}
+                </Text>
+              </Box>
+            </SimpleGrid>
+          </SectionShell>
+
+          <SectionShell
+            title={t("MoreFromCategory", { category: category.name })}
+            description={t("MoreFromCategoryDescription")}
+            accent={theme.accent}
+          >
+            <SimpleGrid
+              columns={{ base: 2, md: 3, lg: 5 }}
+              gap={{ base: 3, md: 4 }}
             >
-              <ElTemplate
-                id={`goplaygame-detail-recommend-${slug}`}
-                className="adsbygoogle"
-                data-ad-client={ADSENSE_CLIENT}
-                data-ad-slot={ADSENSE_SLOTS.detailRecommend}
-                data-ad-format="autorelaxed"
-                style={{ display: "block" }}
-              />
-            </Box>
-            <SimpleGrid gap={{ base: 3, md: 4, lg: 5 }} columns={{ base: 2, sm: 3, md: 4, lg: 5, xl: 6 }}>
               {typeGames.map((item) => (
                 <GameItem
                   key={item.id}

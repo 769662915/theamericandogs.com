@@ -9,7 +9,7 @@ const GameItem = ({
   locale,
   channel,
   variant = "default",
-  accent = "#4CF3FF",
+  accent = "#D85D3F",
 }: {
   data: GameCardRecord;
   locale: Locale;
@@ -27,21 +27,25 @@ const GameItem = ({
     <LinkBox
       role="group"
       h="full"
-      rounded={{ base: "2xl", md: "3xl" }}
+      rounded={{ base: "24px", md: "28px" }}
       overflow="hidden"
       position="relative"
       border="1px solid"
-      borderColor={featured ? `${accent}66` : "whiteAlpha.120"}
-      bg="rgba(12, 19, 36, 0.9)"
-      boxShadow={featured ? `0 0 0 1px ${accent} inset, 0 0 34px ${accent}2e` : "0 16px 42px rgba(0, 0, 0, 0.22)"}
+      borderColor={featured ? `${accent}66` : "rgba(242, 230, 207, 0.12)"}
+      bg="rgba(13, 25, 40, 0.92)"
+      boxShadow={
+        featured
+          ? `0 0 0 1px ${accent} inset, 0 18px 40px rgba(0, 0, 0, 0.24)`
+          : "0 16px 34px rgba(0, 0, 0, 0.16)"
+      }
       _hover={{
-        transform: "translateY(-4px)",
+        transform: "translateY(-3px)",
         borderColor: `${accent}88`,
-        boxShadow: `0 0 0 1px ${accent} inset, 0 24px 54px rgba(0, 0, 0, 0.34), 0 0 38px ${accent}24`,
+        boxShadow: `0 0 0 1px ${accent} inset, 0 24px 44px rgba(0, 0, 0, 0.28)`,
       }}
       transition="all .22s ease"
     >
-      <AspectRatio ratio={1} bg="canvas.800">
+      <AspectRatio ratio={featured ? 1.08 : 1} bg="canvas.800">
         <Image
           alt={data.name}
           width={420}
@@ -56,19 +60,19 @@ const GameItem = ({
         inset={0}
         bgGradient={
           featured
-            ? "linear(to-t, rgba(5, 11, 23, 0.94), rgba(5, 11, 23, 0.2) 42%, transparent)"
-            : "linear(to-t, rgba(5, 11, 23, 0.95), rgba(5, 11, 23, 0.08) 48%, transparent)"
+            ? "linear(to-t, rgba(7, 18, 29, 0.96), rgba(7, 18, 29, 0.18) 42%, transparent)"
+            : "linear(to-t, rgba(7, 18, 29, 0.96), rgba(7, 18, 29, 0.06) 48%, transparent)"
         }
       />
       <Box
         position="absolute"
         top={3}
         left={3}
-        h="6px"
-        w={featured ? "56px" : "40px"}
+        h="5px"
+        w={featured ? "56px" : "42px"}
         rounded="full"
         bg={accent}
-        boxShadow={`0 0 18px ${accent}`}
+        boxShadow={`0 0 0 1px rgba(255,255,255,0.08), 0 0 18px ${accent}`}
       />
       <LinkOverlay
         href={getTargetHref(locale, `/detail/${data.id}`, channel)}
@@ -80,10 +84,10 @@ const GameItem = ({
             width="full"
             noOfLines={featured ? 2 : 1}
             as="h5"
-            lineHeight={featured ? 1.15 : 1.35}
-            fontSize={featured ? { base: "sm", md: "md" } : "xs"}
-            color="white"
-            textShadow="0 8px 18px rgba(0, 0, 0, 0.55)"
+            lineHeight={featured ? 1.15 : 1.3}
+            fontSize={featured ? { base: "md", md: "lg" } : { base: "sm", md: "sm" }}
+            color="accent.cream"
+            textShadow="0 8px 18px rgba(0, 0, 0, 0.52)"
           >
             {data.name}
           </Heading>

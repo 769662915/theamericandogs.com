@@ -41,12 +41,17 @@ export default async function CategoryPagination({
 
   return (
     <HStack
-      spacing={2}
+      spacing={3}
       flexWrap="wrap"
       justify={{ base: "center", md: "space-between" }}
       align="center"
     >
-      <Text fontSize="sm" color="whiteAlpha.680">
+      <Text
+        fontSize="sm"
+        color="rgba(242, 230, 207, 0.7)"
+        textTransform="uppercase"
+        letterSpacing="0.18em"
+      >
         {t("PageOf", { page: currentPage, total: totalPages })}
       </Text>
       <HStack spacing={2} flexWrap="wrap" justify="center">
@@ -54,11 +59,11 @@ export default async function CategoryPagination({
           as="a"
           size="sm"
           variant="outline"
-          borderColor="whiteAlpha.200"
-          color="whiteAlpha.860"
+          borderColor="rgba(242, 230, 207, 0.16)"
+          color="accent.cream"
           href={getTargetHref(locale, buildCategoryPageHref(alias, currentPage - 1))}
           visibility={currentPage > 1 ? "visible" : "hidden"}
-          _hover={{ bg: "whiteAlpha.120", borderColor: "whiteAlpha.260" }}
+          _hover={{ bg: "rgba(255, 255, 255, 0.05)", borderColor: "rgba(242, 230, 207, 0.24)" }}
         >
           {t("Previous")}
         </Button>
@@ -70,22 +75,22 @@ export default async function CategoryPagination({
           return (
             <Box key={page} display="contents">
               {showGap ? (
-                <Text px={1.5} color="whiteAlpha.520">
+                <Text px={1.5} color="rgba(242, 230, 207, 0.46)">
                   ...
                 </Text>
               ) : null}
               <Button
                 as="a"
                 size="sm"
-                minW="42px"
+                minW="46px"
                 href={getTargetHref(locale, buildCategoryPageHref(alias, page))}
                 bg={isActive ? "brand.300" : "transparent"}
-                color={isActive ? "canvas.900" : "whiteAlpha.900"}
+                color={isActive ? "white" : "accent.cream"}
                 border="1px solid"
-                borderColor={isActive ? "brand.300" : "whiteAlpha.200"}
+                borderColor={isActive ? "brand.300" : "rgba(242, 230, 207, 0.16)"}
                 _hover={{
-                  bg: isActive ? "brand.300" : "whiteAlpha.120",
-                  borderColor: isActive ? "brand.300" : "whiteAlpha.260",
+                  bg: isActive ? "brand.300" : "rgba(255, 255, 255, 0.05)",
+                  borderColor: isActive ? "brand.300" : "rgba(242, 230, 207, 0.24)",
                 }}
               >
                 {page}
@@ -97,11 +102,11 @@ export default async function CategoryPagination({
           as="a"
           size="sm"
           variant="outline"
-          borderColor="whiteAlpha.200"
-          color="whiteAlpha.860"
+          borderColor="rgba(242, 230, 207, 0.16)"
+          color="accent.cream"
           href={getTargetHref(locale, buildCategoryPageHref(alias, currentPage + 1))}
           visibility={currentPage < totalPages ? "visible" : "hidden"}
-          _hover={{ bg: "whiteAlpha.120", borderColor: "whiteAlpha.260" }}
+          _hover={{ bg: "rgba(255, 255, 255, 0.05)", borderColor: "rgba(242, 230, 207, 0.24)" }}
         >
           {t("Next")}
         </Button>
